@@ -36,6 +36,8 @@ No Windows, os mesmos comandos funcionam no PowerShell com `uv` instalado. O pro
 
 - Descoberta de aparelhos por SSDP
 - Conexão manual por endereço IP
+- Lista de aparelhos Roku descobertos e lembrados, identificados pelo número de série quando disponível
+- Opção **Lembrar esta TV** para guardar nome, modelo, apelido e último IP somente neste computador
 - Verificação da conexão consultando `query/device-info`
 - Exibição do nome, modelo, número de série e IP do aparelho conectado
 - Navegação, Home, Voltar, controles de mídia e volume via ECP
@@ -43,6 +45,12 @@ No Windows, os mesmos comandos funcionam no PowerShell com `uv` instalado. O pro
 
 O arquivo `untitled.ui` continua editável pelo Qt Designer. O cliente de protocolo fica em `src/roku_remote/roku_client.py`.
 O ícone do aplicativo está em `assets/roku-remote.png` e é instalado no tema local de ícones pelo script.
+
+### Aparelhos lembrados
+
+Marque **Lembrar esta TV** antes de conectar para manter o aparelho na lista entre execuções. O campo de apelido é opcional; sem ele, a interface usa o nome informado pela própria TV. Desmarcar a opção enquanto uma TV salva está selecionada remove esse registro local.
+
+Os dados ficam em `devices.json` na pasta de configuração do usuário fornecida pelo Qt (`QStandardPaths.AppConfigLocation`), sem sincronização ou envio para serviços externos. O arquivo guarda apenas identificadores e dados necessários para reconhecer e reconectar à TV: número de série, identificador SSDP, nome, modelo, apelido e último IP. O endereço IP pode mudar; uma nova busca atualiza o endereço do aparelho reconhecido. O MAC não é coletado nem salvo.
 
 ## Dependência
 
