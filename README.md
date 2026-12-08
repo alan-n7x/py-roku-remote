@@ -37,6 +37,7 @@ No Windows, os mesmos comandos funcionam no PowerShell com `uv` instalado. O pro
 - Descoberta de aparelhos por SSDP
 - Conexão manual por endereço IP
 - Verificação da conexão consultando `query/device-info`
+- Exibição do nome, modelo, número de série e IP do aparelho conectado
 - Navegação, Home, Voltar, controles de mídia e volume via ECP
 - Operações de rede em threads de trabalho para manter a janela responsiva
 
