@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Callable
 
 from PyQt6 import uic
-from PyQt6.QtCore import QObject, QRunnable, QThreadPool, pyqtSignal
+from PyQt6.QtCore import QObject, QRunnable, QThreadPool, Qt, pyqtSignal
 from PyQt6.QtGui import QIcon
 from PyQt6.QtWidgets import QApplication, QMainWindow, QMessageBox
 
@@ -107,10 +107,24 @@ class MainWindow(QMainWindow):
             self.connectButton.setEnabled(True)
             info = result if isinstance(result, dict) else {}
             self.device = candidate
-            model = info.get("model-name") or info.get("model-number") or "Roku"
-            name = info.get("user-device-name") or info.get("friendly-device-name")
-            details = f"{name} ({model})" if name else f"{model} — {ip}"
-            self.statusbar.showMessage(f"Conectado: {details}")
+            name = info.get("user-device-name") or info.get("friendly-device-name") or "Roku"
+            model = info.get("model-name") or info.get("model-number") or "Modelo não informado"
+            serial = info.get("serial-number") or info.get("device-id") or "Não informado"
+
+            item_index = self.deviceList.findData(ip)
+            label = f"{name} — {ip}"
+            if item_index < 0:
+                self.deviceList.addItem(label, ip)
+                item_index = self.deviceList.count() - 1
+            else:
+                self.deviceList.setItemText(item_index, label)
+            self.deviceList.setItemData(item_index, f"{model} · Série: {serial}", Qt.ItemDataRole.ToolTipRole)
+            self.deviceList.setCurrentIndex(item_index)
+
+            self.deviceInfoLabel.setText(
+                f"{name}\nModelo: {model}  ·  Série: {serial}\nIP: {ip}"
+            )
+            self.statusbar.showMessage(f"Conectado a {name}")
 
         worker = Worker(lambda: device_info(candidate))
         worker.signals.finished.connect(complete)
