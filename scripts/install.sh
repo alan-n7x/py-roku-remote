@@ -29,7 +29,10 @@ printf 'Preparando o ambiente do Controle Roku...\n'
 DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
 APPLICATIONS_DIR="$DATA_HOME/applications"
 DESKTOP_FILE="$APPLICATIONS_DIR/roku-remote.desktop"
+ICON_DIR="$DATA_HOME/icons/hicolor/512x512/apps"
+ICON_FILE="$ICON_DIR/roku-remote.png"
 mkdir -p "$APPLICATIONS_DIR"
+install -Dm644 "$PROJECT_DIR/assets/roku-remote.png" "$ICON_FILE"
 
 escape_exec_arg() {
     local value="$1"
@@ -51,7 +54,7 @@ Name=Controle Roku
 Comment=Controle uma Roku pela rede local
 Exec=$(escape_exec_arg "$UV_BIN") run roku-remote
 Path=$PROJECT_DIR
-Icon=video-display
+Icon=roku-remote
 Terminal=false
 Categories=AudioVideo;Utility;
 StartupNotify=true
@@ -62,4 +65,5 @@ mv -f "$TEMP_FILE" "$DESKTOP_FILE"
 trap - EXIT
 
 printf 'Atalho instalado: %s\n' "$DESKTOP_FILE"
+printf 'Ícone instalado: %s\n' "$ICON_FILE"
 printf 'Procure por “Controle Roku” no menu de aplicativos.\n'

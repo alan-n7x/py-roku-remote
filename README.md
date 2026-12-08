@@ -22,7 +22,7 @@ No CachyOS, instale o atalho no menu de aplicativos com:
 bash scripts/install.sh
 ```
 
-O script prepara as dependências com `uv` e cria o atalho apontando para este checkout. Depois, procure por **Controle Roku** no menu do ambiente gráfico. Para remover o atalho:
+O script prepara as dependências com `uv`, instala o ícone do projeto e cria o atalho apontando para este checkout. Depois, procure por **Controle Roku** no menu do ambiente gráfico. Para remover o atalho e o ícone:
 
 ```bash
 bash scripts/uninstall.sh
@@ -41,6 +41,7 @@ No Windows, os mesmos comandos funcionam no PowerShell com `uv` instalado. O pro
 - Operações de rede em threads de trabalho para manter a janela responsiva
 
 O arquivo `untitled.ui` continua editável pelo Qt Designer. O cliente de protocolo fica em `src/roku_remote/roku_client.py`.
+O ícone do aplicativo está em `assets/roku-remote.png` e é instalado no tema local de ícones pelo script.
 
 ## Dependência
 
