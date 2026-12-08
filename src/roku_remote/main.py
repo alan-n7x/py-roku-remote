@@ -182,6 +182,8 @@ class MainWindow(QMainWindow):
         for found in self.discovered_devices:
             if serial and found.get("serial_number") == serial:
                 return found
+            if serial and found.get("serial_number"):
+                continue
             if device_id and found.get("id") == device_id:
                 return found
             if record.get("last_ip") and found.get("last_ip") == record["last_ip"]:
@@ -194,6 +196,8 @@ class MainWindow(QMainWindow):
         for saved in self.saved_devices:
             if serial and saved.get("serial_number") == serial:
                 return saved
+            if serial and saved.get("serial_number"):
+                continue
             if device_id and saved.get("id") == device_id:
                 return saved
             if record.get("last_ip") and saved.get("last_ip") == record["last_ip"]:
