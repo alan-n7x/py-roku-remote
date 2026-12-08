@@ -15,6 +15,10 @@
      <item><widget class="QPushButton" name="scanButton"><property name="text"><string>Procurar na rede</string></property></widget></item>
      <item><widget class="QComboBox" name="deviceList"><property name="minimumContentsLength"><number>18</number></property></widget></item>
     </layout></item>
+    <item><layout class="QHBoxLayout" name="rememberLayout">
+     <item><widget class="QLineEdit" name="aliasInput"><property name="placeholderText"><string>Apelido opcional (ex.: Sala)</string></property><property name="maxLength"><number>80</number></property></widget></item>
+     <item><widget class="QCheckBox" name="rememberCheck"><property name="text"><string>Lembrar esta TV</string></property></widget></item>
+    </layout></item>
     <item><widget class="QLabel" name="deviceInfoLabel"><property name="text"><string>Nenhum aparelho conectado</string></property><property name="wordWrap"><bool>true</bool></property></widget></item>
     <item><widget class="Line" name="line"><property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property></widget></item>
     <item><layout class="QGridLayout" name="dpadLayout">
