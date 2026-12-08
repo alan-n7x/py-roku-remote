@@ -8,6 +8,7 @@ from typing import Callable
 
 from PyQt6 import uic
 from PyQt6.QtCore import QObject, QRunnable, QThreadPool, pyqtSignal
+from PyQt6.QtGui import QIcon
 from PyQt6.QtWidgets import QApplication, QMainWindow, QMessageBox
 
 from roku_remote.roku_client import RokuDevice, device_info, discover, keypress
@@ -131,6 +132,14 @@ class MainWindow(QMainWindow):
 
 def main() -> None:
     app = QApplication(sys.argv)
+    app.setApplicationName("roku-remote")
+    app.setApplicationDisplayName("Controle Roku")
+    app.setDesktopFileName("roku-remote")
+    icon_path = Path(__file__).resolve().parents[2] / "assets" / "roku-remote.png"
+    app_icon = QIcon(str(icon_path))
+    app.setWindowIcon(app_icon)
+
     window = MainWindow()
+    window.setWindowIcon(app_icon)
     window.show()
     sys.exit(app.exec())
