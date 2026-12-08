@@ -19,13 +19,13 @@ uv run roku-remote
 No CachyOS, instale o atalho no menu de aplicativos com:
 
 ```bash
-./scripts/install.sh
+bash scripts/install.sh
 ```
 
 O script prepara as dependências com `uv` e cria o atalho apontando para este checkout. Depois, procure por **Controle Roku** no menu do ambiente gráfico. Para remover o atalho:
 
 ```bash
-./scripts/uninstall.sh
+bash scripts/uninstall.sh
 ```
 
 O desinstalador remove somente o atalho; o ambiente virtual e os arquivos do projeto são mantidos.
