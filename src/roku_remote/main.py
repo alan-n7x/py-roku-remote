@@ -331,24 +331,24 @@ class MainWindow(QMainWindow):
         def toggle() -> str:
             power_mode = device_info(device).get("power-mode", "").casefold()
             if power_mode == "poweron":
-                key = "PowerOff"
+                key = "powerOff"
             elif power_mode in {"displayoff", "poweroff", "standby"}:
-                key = "PowerOn"
+                key = "powerOn"
             else:
-                # Alguns modelos Roku TV não expõem power-mode, mas ainda
-                # acordam quando recebem Home pela rede.
-                key = "Home"
+                # Alguns modelos não expõem power-mode; powerOn ainda pode
+                # acordá-los pela rede, como em TVs Philco Roku.
+                key = "powerOn"
             keypress(device, key)
             return key
 
         def complete(result: object) -> None:
             self.powerButton.setEnabled(True)
-            if result == "PowerOff":
+            if result == "powerOff":
                 message = "Desligando a TV Roku…"
-            elif result == "PowerOn":
+            elif result == "powerOn":
                 message = "Ligando a TV Roku…"
             else:
-                message = "Enviando Home para acordar ou voltar à tela inicial…"
+                message = "Comando de energia enviado à TV Roku…"
             self.statusbar.showMessage(message)
 
         worker = Worker(toggle)
