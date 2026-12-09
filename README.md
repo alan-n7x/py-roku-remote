@@ -52,7 +52,7 @@ Marque **Lembrar esta TV** antes de conectar para manter o aparelho na lista ent
 
 Os dados ficam em `devices.json` na pasta de configuração do usuário fornecida pelo Qt (`QStandardPaths.AppConfigLocation`), sem sincronização ou envio para serviços externos. O arquivo guarda apenas identificadores e dados necessários para reconhecer e reconectar à TV: número de série, identificador SSDP, nome, modelo, apelido e último IP. O endereço IP pode mudar; uma nova busca atualiza o endereço do aparelho reconhecido. O MAC não é coletado nem salvo.
 
-O botão `*` envia a tecla `Info` do ECP. O botão de energia consulta `power-mode` e envia `PowerOff` ou `PowerOn` quando o aparelho informa esse estado. Em modelos que não informam `power-mode`, envia `Home`, que pode acordar a TV ou levá-la à tela inicial. O despertar depende de a TV manter a conexão de rede disponível em standby.
+O botão `*` envia a tecla `Info` do ECP. O botão de energia consulta `power-mode` e envia `powerOff` ou `powerOn` quando o aparelho informa esse estado. Se o modelo não informar `power-mode`, envia `powerOn` para acordá-lo. O despertar depende de a TV manter a conexão de rede disponível em standby.
 
 ## Dependência
 
