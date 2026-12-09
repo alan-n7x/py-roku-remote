@@ -72,8 +72,9 @@ class MainWindow(QMainWindow):
         self.connectButton.clicked.connect(self.connect_device)
         self.deviceList.currentIndexChanged.connect(self._select_device)
         self.rememberCheck.toggled.connect(self._remember_toggled)
+        self.powerButton.clicked.connect(self.toggle_power)
         buttons = {
-            "homeButton": "Home", "backButton": "Back", "upButton": "Up",
+            "homeButton": "Home", "backButton": "Back", "optionsButton": "Info", "upButton": "Up",
             "downButton": "Down", "leftButton": "Left", "rightButton": "Right",
             "selectButton": "Select", "playButton": "Play", "revButton": "Rev",
             "fwdButton": "Fwd", "volumeDownButton": "VolumeDown",
@@ -313,6 +314,41 @@ class MainWindow(QMainWindow):
             return
         device = self.device
         self._run(lambda: keypress(device, key), lambda _result: self.statusbar.showMessage(f"Comando enviado: {key}", 1500))
+
+    def toggle_power(self) -> None:
+        ip = self.ipInput.text().strip()
+        if self.device is not None:
+            device = self.device
+        elif ip:
+            device = RokuDevice(ip=ip)
+        else:
+            self.statusbar.showMessage("Selecione uma TV salva ou informe o IP para usar o botão de energia.")
+            return
+
+        self.powerButton.setEnabled(False)
+        self.statusbar.showMessage("Verificando o estado da TV…")
+
+        def toggle() -> str:
+            power_mode = device_info(device).get("power-mode", "").casefold()
+            if power_mode == "poweron":
+                key = "PowerOff"
+            elif power_mode in {"displayoff", "poweroff", "standby"}:
+                key = "PowerOn"
+            else:
+                raise RokuError("A TV não informou um estado de energia compatível com o controle.")
+            keypress(device, key)
+            return key
+
+        def complete(result: object) -> None:
+            self.powerButton.setEnabled(True)
+            action = "Desligando" if result == "PowerOff" else "Ligando"
+            self.statusbar.showMessage(f"{action} a TV Roku…")
+
+        worker = Worker(toggle)
+        worker.signals.finished.connect(complete)
+        worker.signals.failed.connect(self._show_error)
+        worker.signals.failed.connect(lambda _message: self.powerButton.setEnabled(True))
+        self.pool.start(worker)
 
     def _show_error(self, message: str) -> None:
         self.statusbar.showMessage(message)
