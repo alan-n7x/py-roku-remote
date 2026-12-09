@@ -335,14 +335,21 @@ class MainWindow(QMainWindow):
             elif power_mode in {"displayoff", "poweroff", "standby"}:
                 key = "PowerOn"
             else:
-                raise RokuError("A TV não informou um estado de energia compatível com o controle.")
+                # Alguns modelos Roku TV não expõem power-mode, mas ainda
+                # acordam quando recebem Home pela rede.
+                key = "Home"
             keypress(device, key)
             return key
 
         def complete(result: object) -> None:
             self.powerButton.setEnabled(True)
-            action = "Desligando" if result == "PowerOff" else "Ligando"
-            self.statusbar.showMessage(f"{action} a TV Roku…")
+            if result == "PowerOff":
+                message = "Desligando a TV Roku…"
+            elif result == "PowerOn":
+                message = "Ligando a TV Roku…"
+            else:
+                message = "Enviando Home para acordar ou voltar à tela inicial…"
+            self.statusbar.showMessage(message)
 
         worker = Worker(toggle)
         worker.signals.finished.connect(complete)
