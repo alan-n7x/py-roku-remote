@@ -40,7 +40,7 @@ No Windows, os mesmos comandos funcionam no PowerShell com `uv` instalado. O pro
 - Opção **Lembrar esta TV** para guardar nome, modelo, apelido e último IP somente neste computador
 - Verificação da conexão consultando `query/device-info`
 - Exibição do nome, modelo, número de série e IP do aparelho conectado
-- Navegação, Home, Voltar, controles de mídia e volume via ECP
+- Navegação, Home, Voltar, opções (`*`), energia, controles de mídia e volume via ECP
 - Operações de rede em threads de trabalho para manter a janela responsiva
 
 O arquivo `untitled.ui` continua editável pelo Qt Designer. O cliente de protocolo fica em `src/roku_remote/roku_client.py`.
@@ -51,6 +51,8 @@ O ícone do aplicativo está em `assets/roku-remote.png` e é instalado no tema 
 Marque **Lembrar esta TV** antes de conectar para manter o aparelho na lista entre execuções. O campo de apelido é opcional; sem ele, a interface usa o nome informado pela própria TV. Desmarcar a opção enquanto uma TV salva está selecionada remove esse registro local.
 
 Os dados ficam em `devices.json` na pasta de configuração do usuário fornecida pelo Qt (`QStandardPaths.AppConfigLocation`), sem sincronização ou envio para serviços externos. O arquivo guarda apenas identificadores e dados necessários para reconhecer e reconectar à TV: número de série, identificador SSDP, nome, modelo, apelido e último IP. O endereço IP pode mudar; uma nova busca atualiza o endereço do aparelho reconhecido. O MAC não é coletado nem salvo.
+
+O botão `*` envia a tecla `Info` do ECP. O botão de energia consulta `power-mode` e envia `PowerOff` ou `PowerOn`; isso depende de a TV Roku manter a conexão de rede disponível em standby e aceitar esses comandos.
 
 ## Dependência
 
