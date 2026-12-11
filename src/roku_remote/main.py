@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
 from typing import Callable
@@ -366,7 +367,7 @@ def main() -> None:
     app = QApplication(sys.argv)
     app.setApplicationName("roku-remote")
     app.setApplicationDisplayName("Controle Roku")
-    app.setDesktopFileName("roku-remote")
+    app.setDesktopFileName(os.environ.get("FLATPAK_ID", "roku-remote"))
     icon_path = Path(__file__).resolve().parents[2] / "assets" / "roku-remote.png"
     app_icon = QIcon(str(icon_path))
     app.setWindowIcon(app_icon)
