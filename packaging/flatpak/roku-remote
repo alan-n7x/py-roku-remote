@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+
+export PYTHONPATH="/app/share/roku-remote/src${PYTHONPATH:+:$PYTHONPATH}"
+exec python3 -c 'from roku_remote import main; main()' "$@"
