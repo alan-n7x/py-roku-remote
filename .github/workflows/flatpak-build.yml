@@ -1,0 +1,42 @@
+name: Flatpak build
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/flatpak-build.yml'
+      - 'io.github.alan-n7x.RokuRemote.yml'
+      - 'packaging/flatpak/**'
+      - 'src/roku_remote/**'
+      - 'untitled.ui'
+      - 'assets/roku-remote.png'
+  pull_request:
+    paths:
+      - '.github/workflows/flatpak-build.yml'
+      - 'io.github.alan-n7x.RokuRemote.yml'
+      - 'packaging/flatpak/**'
+      - 'src/roku_remote/**'
+      - 'untitled.ui'
+      - 'assets/roku-remote.png'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build Flatpak (x86_64)
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/flathub-infra/flatpak-github-actions:gnome-48
+      options: --privileged
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Build Flatpak bundle
+        uses: flatpak/flatpak-github-actions/flatpak-builder@v6
+        with:
+          manifest-path: io.github.alan-n7x.RokuRemote.yml
+          bundle: roku-remote.flatpak
+          upload-artifact: true
