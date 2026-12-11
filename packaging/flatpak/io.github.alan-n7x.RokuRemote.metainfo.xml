@@ -2,7 +2,7 @@
 <component type="desktop-application">
   <id>io.github.alan-n7x.RokuRemote</id>
   <metadata_license>CC0-1.0</metadata_license>
-  <!-- TODO: Set project_license after the project license is chosen. -->
+  <project_license>MIT</project_license>
   <name>Roku Remote</name>
   <name xml:lang="pt_BR">Controle Roku</name>
   <summary>Control Roku devices over your local network</summary>
