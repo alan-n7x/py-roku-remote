@@ -54,6 +54,10 @@ Os dados ficam em `devices.json` na pasta de configuração do usuário fornecid
 
 O botão `*` envia a tecla `Info` do ECP. O botão de energia consulta `power-mode` e envia `powerOff` ou `powerOn` quando o aparelho informa esse estado. Se o modelo não informar `power-mode`, envia `powerOn` para acordá-lo. O despertar depende de a TV manter a conexão de rede disponível em standby.
 
+## Distribuição Flatpak
+
+O workflow `Flatpak build` gera um bundle de revisão como artefato do GitHub Actions. A preparação usa o runtime KDE e a PyQt BaseApp do Flathub. Esse build prepara e confere o empacotamento; a publicação na loja acontece depois de submeter e ter aprovado um pull request no Flathub. Veja os bloqueios e as etapas em [`packaging/flatpak/README.md`](packaging/flatpak/README.md).
+
 ## Dependência
 
 As dependências são declaradas em `pyproject.toml`. Execute `uv sync` com acesso ao PyPI na primeira instalação; depois o ambiente local pode ser reutilizado pelo `uv`.
