@@ -58,6 +58,10 @@ O botão `*` envia a tecla `Info` do ECP. O botão de energia consulta `power-mo
 
 O workflow `Flatpak build` gera um bundle de revisão como artefato do GitHub Actions. A preparação usa o runtime KDE e a PyQt BaseApp do Flathub. Esse build prepara e confere o empacotamento; a publicação na loja acontece depois de submeter e ter aprovado um pull request no Flathub. Veja os bloqueios e as etapas em [`packaging/flatpak/README.md`](packaging/flatpak/README.md).
 
+## Licença
+
+O código deste projeto está sob a licença MIT. Consulte [LICENSE](LICENSE).
+
 ## Dependência
 
 As dependências são declaradas em `pyproject.toml`. Execute `uv sync` com acesso ao PyPI na primeira instalação; depois o ambiente local pode ser reutilizado pelo `uv`.
