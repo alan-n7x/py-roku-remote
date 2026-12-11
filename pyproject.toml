@@ -3,6 +3,7 @@ name = "roku-remote"
 version = "0.1.0"
 description = "Controle Roku multiplataforma em Python e PyQt6"
 readme = "README.md"
+license = "MIT"
 requires-python = ">=3.10"
 dependencies = ["PyQt6>=6.7"]
 
