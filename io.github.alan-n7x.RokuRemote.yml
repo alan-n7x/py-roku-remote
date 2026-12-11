@@ -1,0 +1,45 @@
+app-id: io.github.alan-n7x.RokuRemote
+runtime: org.kde.Platform
+runtime-version: '6.11'
+sdk: org.kde.Sdk
+base: com.riverbankcomputing.PyQt.BaseApp
+base-version: '6.11'
+command: roku-remote
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --share=network
+build-options:
+  env:
+    BASEAPP_REMOVE_WEBENGINE: '1'
+cleanup-commands:
+  - /app/cleanup-BaseApp.sh
+modules:
+  - name: roku-remote
+    buildsystem: simple
+    build-commands:
+      - install -Dm644 roku_remote/*.py -t /app/share/roku-remote/src/roku_remote
+      - install -Dm644 untitled.ui /app/share/roku-remote/untitled.ui
+      - install -Dm644 roku-remote.png /app/share/roku-remote/assets/roku-remote.png
+      - install -Dm755 roku-remote-launcher /app/bin/roku-remote
+      - install -Dm644 roku-remote-flatpak.desktop /app/share/applications/io.github.alan-n7x.RokuRemote.desktop
+      - install -Dm644 io.github.alan-n7x.RokuRemote.metainfo.xml /app/share/metainfo/io.github.alan-n7x.RokuRemote.metainfo.xml
+      - install -Dm644 roku-remote.png /app/share/icons/hicolor/512x512/apps/io.github.alan-n7x.RokuRemote.png
+    sources:
+      - type: dir
+        path: src/roku_remote
+        dest: roku_remote
+      - type: file
+        path: untitled.ui
+      - type: file
+        path: assets/roku-remote.png
+        dest-filename: roku-remote.png
+      - type: file
+        path: packaging/flatpak/roku-remote
+        dest-filename: roku-remote-launcher
+      - type: file
+        path: packaging/flatpak/roku-remote.desktop
+        dest-filename: roku-remote-flatpak.desktop
+      - type: file
+        path: packaging/flatpak/io.github.alan-n7x.RokuRemote.metainfo.xml
