@@ -1,0 +1,12 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Roku Remote
+Name[pt_BR]=Controle Roku
+Comment=Control Roku devices over your local network
+Comment[pt_BR]=Controle aparelhos Roku pela rede local
+Exec=roku-remote
+Icon=io.github.alan-n7x.RokuRemote
+Terminal=false
+Categories=AudioVideo;Network;Utility;
+StartupNotify=true
