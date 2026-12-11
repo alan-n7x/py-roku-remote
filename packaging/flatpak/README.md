@@ -11,7 +11,7 @@ This directory contains the desktop entry, launcher, and AppStream metadata used
 
 ## Before submitting to Flathub
 
-1. Choose and add the project's actual open-source license. The AppStream `project_license` field is intentionally left unresolved until then.
+1. Review the MIT license in the root `LICENSE` file and confirm the name/year in its copyright line are right.
 2. Review the Flathub application ID `io.github.alan-n7x.RokuRemote` for availability and naming acceptance.
 3. Publish a versioned source release and change the manifest source from local files to a pinned public Git tag/commit. A Flathub submission must build from source fetched by the manifest; it cannot depend on this repository checkout being present in the Flathub submission repository.
 4. Review the English store description and app UI localization against Flathub's language requirements. The app currently presents its UI in Brazilian Portuguese.
@@ -30,4 +30,4 @@ git checkout --track origin/new-pr
 git checkout -b add-roku-remote new-pr
 ```
 
-After the license, source pin, metadata, and permission explanation are ready, copy the submission files into that branch, commit, push, and open a pull request with base branch `new-pr` and title `Add io.github.alan-n7x.RokuRemote`. Reviewers handle the initial listing. After approval, Flathub creates the app repository and invites the maintainer; accept the invitation within one week. Routine app updates then go through pull requests in that new repository.
+After the source pin, metadata, and permission explanation are ready, copy the submission files into that branch, commit, push, and open a pull request with base branch `new-pr` and title `Add io.github.alan-n7x.RokuRemote`. Reviewers handle the initial listing. After approval, Flathub creates the app repository and invites the maintainer; accept the invitation within one week. Routine app updates then go through pull requests in that new repository.
