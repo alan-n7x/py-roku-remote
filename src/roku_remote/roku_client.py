@@ -47,11 +47,11 @@ def discover(timeout: float = 2.5) -> list[RokuDevice]:
         while time.monotonic() < end_time:
             try:
                 response, _address = sock.recvfrom(4096)
-            except socket.timeout:
+            except TimeoutError:
                 continue
             headers = response.decode("utf-8", errors="replace")
-            location = re.search(r"^Location:\s*http://([^/:]+)(?::\d+)?/?", headers, re.I | re.M)
-            usn = re.search(r"^USN:\s*(.+)$", headers, re.I | re.M)
+            location = re.search(r"^Location:\s*http://([^/:]+)(?::\d+)?/?", headers, re.IGNORECASE | re.MULTILINE)
+            usn = re.search(r"^USN:\s*(.+)$", headers, re.IGNORECASE | re.MULTILINE)
             if location:
                 ip = location.group(1)
                 found[ip] = RokuDevice(ip=ip, usn=usn.group(1).strip() if usn else "")

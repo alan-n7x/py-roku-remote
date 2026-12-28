@@ -32,7 +32,7 @@ DESKTOP_FILE="$APPLICATIONS_DIR/roku-remote.desktop"
 ICON_DIR="$DATA_HOME/icons/hicolor/512x512/apps"
 ICON_FILE="$ICON_DIR/roku-remote.png"
 mkdir -p "$APPLICATIONS_DIR"
-install -Dm644 "$PROJECT_DIR/assets/roku-remote.png" "$ICON_FILE"
+install -Dm644 "$PROJECT_DIR/src/roku_remote/resources/roku-remote.png" "$ICON_FILE"
 
 escape_exec_arg() {
     local value="$1"

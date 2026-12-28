@@ -8,16 +8,14 @@ on:
       - 'io.github.alan-n7x.RokuRemote.yml'
       - 'packaging/flatpak/**'
       - 'src/roku_remote/**'
-      - 'untitled.ui'
-      - 'assets/roku-remote.png'
+      - 'pyproject.toml'
   pull_request:
     paths:
       - '.github/workflows/flatpak-build.yml'
       - 'io.github.alan-n7x.RokuRemote.yml'
       - 'packaging/flatpak/**'
       - 'src/roku_remote/**'
-      - 'untitled.ui'
-      - 'assets/roku-remote.png'
+      - 'pyproject.toml'
   workflow_dispatch:
 
 permissions:

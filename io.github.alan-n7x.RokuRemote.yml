@@ -20,21 +20,16 @@ modules:
     buildsystem: simple
     build-commands:
       - install -Dm644 roku_remote/*.py -t /app/share/roku-remote/src/roku_remote
-      - install -Dm644 untitled.ui /app/share/roku-remote/untitled.ui
-      - install -Dm644 roku-remote.png /app/share/roku-remote/assets/roku-remote.png
+      - install -Dm644 roku_remote/resources/mainwindow.ui -t /app/share/roku-remote/src/roku_remote/resources
+      - install -Dm644 roku_remote/resources/roku-remote.png -t /app/share/roku-remote/src/roku_remote/resources
       - install -Dm755 roku-remote-launcher /app/bin/roku-remote
       - install -Dm644 roku-remote-flatpak.desktop /app/share/applications/io.github.alan-n7x.RokuRemote.desktop
       - install -Dm644 io.github.alan-n7x.RokuRemote.metainfo.xml /app/share/metainfo/io.github.alan-n7x.RokuRemote.metainfo.xml
-      - install -Dm644 roku-remote.png /app/share/icons/hicolor/512x512/apps/io.github.alan-n7x.RokuRemote.png
+      - install -Dm644 roku_remote/resources/roku-remote.png /app/share/icons/hicolor/512x512/apps/io.github.alan-n7x.RokuRemote.png
     sources:
       - type: dir
         path: src/roku_remote
         dest: roku_remote
-      - type: file
-        path: untitled.ui
-      - type: file
-        path: assets/roku-remote.png
-        dest-filename: roku-remote.png
       - type: file
         path: packaging/flatpak/roku-remote
         dest-filename: roku-remote-launcher

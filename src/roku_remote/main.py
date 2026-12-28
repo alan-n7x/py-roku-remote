@@ -4,11 +4,11 @@ from __future__ import annotations
 
 import os
 import sys
-from pathlib import Path
-from typing import Callable
+from collections.abc import Callable
+from importlib import resources
 
 from PyQt6 import uic
-from PyQt6.QtCore import QObject, QRunnable, QThreadPool, Qt, pyqtSignal
+from PyQt6.QtCore import QObject, QRunnable, Qt, QThreadPool, pyqtSignal
 from PyQt6.QtGui import QIcon
 from PyQt6.QtWidgets import QApplication, QMainWindow, QMessageBox
 
@@ -18,6 +18,7 @@ from roku_remote.roku_client import RokuDevice, RokuError, device_info, discover
 DEVICE_ID_ROLE = Qt.ItemDataRole.UserRole + 1
 DEVICE_SAVED_ROLE = Qt.ItemDataRole.UserRole + 2
 DEVICE_ONLINE_ROLE = Qt.ItemDataRole.UserRole + 3
+RESOURCES = resources.files("roku_remote") / "resources"
 
 
 class WorkerSignals(QObject):
@@ -36,15 +37,15 @@ class Worker(QRunnable):
     def run(self) -> None:
         try:
             self.signals.finished.emit(self.task())
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001 - qualquer falha da thread é exibida na interface
             self.signals.failed.emit(str(exc))
 
 
 class MainWindow(QMainWindow):
     def __init__(self) -> None:
         super().__init__()
-        ui_path = Path(__file__).resolve().parents[2] / "untitled.ui"
-        uic.loadUi(str(ui_path), self)
+        with resources.as_file(RESOURCES / "mainwindow.ui") as ui_path:
+            uic.loadUi(str(ui_path), self)
         self.setWindowTitle("Controle Roku")
         self.pool = QThreadPool.globalInstance()
         self.device: RokuDevice | None = None
@@ -368,8 +369,8 @@ def main() -> None:
     app.setApplicationName("roku-remote")
     app.setApplicationDisplayName("Controle Roku")
     app.setDesktopFileName(os.environ.get("FLATPAK_ID", "roku-remote"))
-    icon_path = Path(__file__).resolve().parents[2] / "assets" / "roku-remote.png"
-    app_icon = QIcon(str(icon_path))
+    with resources.as_file(RESOURCES / "roku-remote.png") as icon_path:
+        app_icon = QIcon(str(icon_path))
     app.setWindowIcon(app_icon)
 
     window = MainWindow()

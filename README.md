@@ -9,7 +9,23 @@ Controle Roku multiplataforma em Python, PyQt6 e `uv`.
 - Roku e computador na mesma rede local
 - No Roku OS 14.1 ou posterior, habilite **Control by mobile apps** para aceitar comandos de controle
 
-## Preparar e executar
+## Instalação via PyPI
+
+Instale o comando `roku-remote` de forma isolada com `uv` ou `pipx`:
+
+```bash
+uv tool install roku-remote
+roku-remote
+```
+
+```bash
+pipx install roku-remote
+roku-remote
+```
+
+O pacote se chama `roku-remote` no PyPI e fornece o comando de mesmo nome.
+
+## Preparar e executar a partir do código-fonte
 
 ```bash
 uv sync
@@ -43,8 +59,8 @@ No Windows, os mesmos comandos funcionam no PowerShell com `uv` instalado. O pro
 - Navegação, Home, Voltar, opções (`*`), energia, controles de mídia e volume via ECP
 - Operações de rede em threads de trabalho para manter a janela responsiva
 
-O arquivo `untitled.ui` continua editável pelo Qt Designer. O cliente de protocolo fica em `src/roku_remote/roku_client.py`.
-O ícone do aplicativo está em `assets/roku-remote.png` e é instalado no tema local de ícones pelo script.
+O arquivo `src/roku_remote/resources/mainwindow.ui` continua editável pelo Qt Designer. O cliente de protocolo fica em `src/roku_remote/roku_client.py`.
+O ícone do aplicativo está em `src/roku_remote/resources/roku-remote.png` e é instalado no tema local de ícones pelo script. A interface e o ícone são carregados do pacote via `importlib.resources`, então funcionam também quando instalados fora do checkout.
 
 ### Aparelhos lembrados
 
@@ -53,6 +69,26 @@ Marque **Lembrar esta TV** antes de conectar para manter o aparelho na lista ent
 Os dados ficam em `devices.json` na pasta de configuração do usuário fornecida pelo Qt (`QStandardPaths.AppConfigLocation`), sem sincronização ou envio para serviços externos. O arquivo guarda apenas identificadores e dados necessários para reconhecer e reconectar à TV: número de série, identificador SSDP, nome, modelo, apelido e último IP. O endereço IP pode mudar; uma nova busca atualiza o endereço do aparelho reconhecido. O MAC não é coletado nem salvo.
 
 O botão `*` envia a tecla `Info` do ECP. O botão de energia consulta `power-mode` e envia `powerOff` ou `powerOn` quando o aparelho informa esse estado. Se o modelo não informar `power-mode`, envia `powerOn` para acordá-lo. O despertar depende de a TV manter a conexão de rede disponível em standby.
+
+## Desenvolvimento e releases
+
+```bash
+uv sync
+uv run ruff check .
+uv run pytest
+uv build
+```
+
+O workflow `CI` roda lint, testes (Python 3.10, 3.12 e 3.14) e um teste de instalação do wheel em ambiente limpo a cada push na `main` e pull request.
+
+O workflow `Release` é disparado por tags `vX.Y.Z`. Antes de criar a tag, atualize a versão em `pyproject.toml` e registre a mudança em [`CHANGELOG.md`](CHANGELOG.md):
+
+```bash
+git tag -a v0.1.1 -m "roku-remote 0.1.1"
+git push origin v0.1.1
+```
+
+A tag precisa corresponder exatamente à versão do `pyproject.toml`; o workflow confere isso antes de gerar `sdist` e wheel, publicar no PyPI via **Trusted Publishing** (OIDC, sem token) e criar a GitHub Release com os artefatos anexados. A publicação no PyPI exige que o *pending publisher* do projeto `roku-remote` esteja configurado em <https://pypi.org/manage/account/publishing/> com: owner `alan-n7x`, repositório `py-roku-remote`, workflow `release.yml` e environment `pypi`.
 
 ## Distribuição Flatpak
 

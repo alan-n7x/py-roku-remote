@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.10', '3.12', '3.14']
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up uv and Python
+        uses: astral-sh/setup-uv@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --locked
+
+      - name: Lint
+        run: uv run --no-sync ruff check .
+
+      - name: Run tests
+        run: uv run --no-sync pytest
+        env:
+          QT_QPA_PLATFORM: offscreen
+
+  wheel:
+    name: Build and smoke-test wheel
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
+      - name: Build sdist and wheel
+        run: uv build
+
+      - name: Install wheel in clean environment
+        run: |
+          uv venv /tmp/roku-remote-smoke
+          uv pip install --python /tmp/roku-remote-smoke/bin/python dist/*.whl
+          QT_QPA_PLATFORM=offscreen /tmp/roku-remote-smoke/bin/python -c "from PyQt6.QtWidgets import QApplication; from roku_remote.main import MainWindow; app = QApplication([]); window = MainWindow(); print('OK:', window.windowTitle())"
+
+      - name: Upload distributions
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist-ci
+          path: dist/
