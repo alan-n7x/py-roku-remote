@@ -5,6 +5,14 @@ Todas as mudanças relevantes deste projeto são documentadas neste arquivo.
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o
 versionamento segue [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
+## [Não lançado]
+
+### Adicionado
+
+- Job `publish-ppa` no workflow `Release`: em cada tag `vX.Y.Z`, após o PyPI, assina e envia o pacote fonte automaticamente para `ppa:alan-n7x/tools` no Launchpad usando os secrets `GPG_PRIVATE_KEY`, `GPG_PASSPHRASE` e `LP_LAUNCHPAD_ID`.
+- `scripts/gpg-ci-wrapper.sh` para assinatura GPG não interativa no CI.
+- Verificação de consistência entre `pyproject.toml` e `debian/changelog` no CI e no workflow de release.
+
 ## [0.1.4] - 2026-12-29
 
 ### Adicionado

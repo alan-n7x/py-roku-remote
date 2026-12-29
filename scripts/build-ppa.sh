@@ -30,11 +30,15 @@ rm -rf "$WORK/orig/py-roku-remote-$UPSTREAM_VERSION/debian"
 tar -C "$WORK/orig" -czf "$WORK/build/py-roku-remote_${UPSTREAM_VERSION}.orig.tar.gz" "py-roku-remote-$UPSTREAM_VERSION"
 
 cd "$WORK/build/py-roku-remote-$UPSTREAM_VERSION"
+SIGN_ARGS=(-S -sa)
 if [[ -n "$KEY_ID" ]]; then
-    dpkg-buildpackage -S -sa -k"$KEY_ID"
-else
-    dpkg-buildpackage -S -sa
+    SIGN_ARGS+=(-k"$KEY_ID")
 fi
+# No GitHub Actions a passphrase vem de um secret e a assinatura é não interativa.
+if [[ -n "${GPG_PASSPHRASE:-}" && -x "$PROJECT_DIR/scripts/gpg-ci-wrapper.sh" ]]; then
+    SIGN_ARGS+=(-p"$PROJECT_DIR/scripts/gpg-ci-wrapper.sh")
+fi
+dpkg-buildpackage "${SIGN_ARGS[@]}"
 
 mkdir -p "$OUT_DIR"
 rm -f "$OUT_DIR"/py-roku-remote_"${UPSTREAM_VERSION}"*

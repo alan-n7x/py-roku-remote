@@ -14,7 +14,22 @@ The package is published in the existing PPA `ppa:alan-n7x/tools` (<https://laun
 
 Dependencies: `python3 (>= 3.10)`, `python3-pyqt6` and `pyqt6-dev-tools` (Ubuntu ships the `PyQt6.uic` loader in `pyqt6-dev-tools`).
 
-## Build and upload a release
+## Automated upload on tag (GitHub Actions)
+
+The `Release` workflow (`.github/workflows/release.yml`) has a `publish-ppa` job that runs on every `vX.Y.Z` tag after the PyPI publish succeeds. It imports the Launchpad signing key, builds and signs the source package with `scripts/build-ppa.sh`, verifies the signature, uploads it with `dput ppa:<LP_LAUNCHPAD_ID>/tools`, and stores the source package as a workflow artifact.
+
+The following repository secrets must exist in `alan-n7x/py-roku-remote` (Settings → Secrets and variables → Actions):
+
+- `GPG_PRIVATE_KEY`: the armored private key registered on Launchpad:
+  ```bash
+  gpg --armor --export-secret-keys BDF605107B4F372A5EA90549F6AC4CE09D8D8BCE
+  ```
+- `GPG_PASSPHRASE`: the passphrase of that key.
+- `LP_LAUNCHPAD_ID`: `alan-n7x`.
+
+The job uses the GitHub environment `ppa` and verifies that the imported key fingerprint is `BDF605107B4F372A5EA90549F6AC4CE09D8D8BCE`. If you rotate the signing key, update the key on Launchpad, the secrets, and the `EXPECTED_FINGERPRINT` value in the workflow. The release job also checks that the upstream version in `debian/changelog` matches `pyproject.toml` and the tag.
+
+## Manual build and upload (fallback)
 
 On Ubuntu (or a container) install the build tools:
 
@@ -43,5 +58,6 @@ roku-remote
 ## Notes
 
 - The package installs a launcher at `/usr/bin/roku-remote` that uses the system Python 3 and `python3-pyqt6`; it does not create a virtualenv.
-- The Debian revision lives in `debian/changelog` (`0.1.4-1`) and is separate from the PyPI version (`0.1.4`). When upstream releases a new version, update both. Launchpad ties `.orig.tar.gz` files to the upstream version, so a packaging fix that changes the upstream tarball needs a new upstream version (e.g. `0.1.4-1`), not only a new Debian revision.
+- The Debian revision lives in `debian/changelog` (`0.1.4-1`) and is separate from the PyPI version (`0.1.4`). When upstream releases a new version, update both. Launchpad ties `.orig.tar.gz` files to the upstream version, so a packaging fix that changes the upstream tarball needs a new upstream version (e.g. `0.1.5-1`), not only a new Debian revision.
+- `scripts/gpg-ci-wrapper.sh` provides non-interactive GPG signing in GitHub Actions using the `GPG_PASSPHRASE` secret; local manual builds keep using the normal pinentry prompt.
 - `lintian` reports only non-blocking warnings for a first upload (no manual page, no upstream-changelog name, initial upload closes no bug).

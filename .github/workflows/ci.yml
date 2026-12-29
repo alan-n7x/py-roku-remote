@@ -40,6 +40,25 @@ jobs:
       - name: Install dependencies
         run: uv sync --locked
 
+      - name: Check version consistency
+        run: |
+          uv run --no-sync python - <<'PY'
+          import re
+          import tomllib
+          from pathlib import Path
+
+          version = tomllib.loads(Path("pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
+          first_line = Path("debian/changelog").read_text(encoding="utf-8").splitlines()[0]
+          match = re.match(r"py-roku-remote \(([^)]+)\)", first_line)
+          deb_version = match.group(1) if match else ""
+          deb_upstream = deb_version.rsplit("-", 1)[0]
+          if deb_upstream != version:
+              raise SystemExit(
+                  f"Versão upstream em debian/changelog ({deb_upstream}) difere de pyproject.toml ({version})"
+              )
+          print(f"Versões alinhadas: {version} (Debian {deb_version})")
+          PY
+
       - name: Lint
         run: uv run --no-sync ruff check .
 

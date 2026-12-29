@@ -26,6 +26,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import os
+          import re
           import tomllib
           from pathlib import Path
 
@@ -33,6 +34,15 @@ jobs:
           tag = os.environ["GITHUB_REF_NAME"]
           if tag != f"v{version}":
               raise SystemExit(f"Tag {tag} não corresponde à versão v{version} em pyproject.toml")
+
+          first_line = Path("debian/changelog").read_text(encoding="utf-8").splitlines()[0]
+          match = re.match(r"py-roku-remote \(([^)]+)\)", first_line)
+          deb_version = match.group(1) if match else ""
+          deb_upstream = deb_version.rsplit("-", 1)[0]
+          if deb_upstream != version:
+              raise SystemExit(
+                  f"Versão upstream em debian/changelog ({deb_upstream}) difere de pyproject.toml ({version})"
+              )
           PY
 
       - name: Build sdist and wheel
@@ -58,10 +68,89 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           name: dist
-          path: dist
+          path: dist/
 
       - name: Publish to PyPI
         uses: pypa/gh-action-pypi-publish@release/v1
+
+  publish-ppa:
+    name: Publish to Launchpad PPA
+    needs: [build, publish-pypi]
+    runs-on: ubuntu-latest
+    environment:
+      name: ppa
+      url: https://launchpad.net/~alan-n7x/+archive/ubuntu/tools
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+
+      - name: Install Debian packaging tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends \
+            build-essential debhelper devscripts dpkg-dev dput gnupg
+
+      - name: Import Launchpad GPG signing key
+        id: gpg
+        env:
+          GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
+          EXPECTED_FINGERPRINT: BDF605107B4F372A5EA90549F6AC4CE09D8D8BCE
+        run: |
+          if [ -z "$GPG_PRIVATE_KEY" ]; then
+            echo "::error::Configure o secret GPG_PRIVATE_KEY neste repositório."
+            exit 1
+          fi
+          mkdir -p "$HOME/.gnupg"
+          chmod 700 "$HOME/.gnupg"
+          printf '%s\n' 'allow-loopback-pinentry' > "$HOME/.gnupg/gpg-agent.conf"
+          printf '%s\n' 'pinentry-mode loopback' > "$HOME/.gnupg/gpg.conf"
+          gpgconf --kill gpg-agent || true
+          printf '%s' "$GPG_PRIVATE_KEY" | gpg --batch --import
+          KEY_FINGERPRINT=$(gpg --batch --with-colons --list-secret-keys | awk -F: '$1 == "fpr" { print $10; exit }')
+          if [ -z "$KEY_FINGERPRINT" ]; then
+            echo "::error::Nenhuma chave secreta GPG foi importada."
+            exit 1
+          fi
+          if [ "$KEY_FINGERPRINT" != "$EXPECTED_FINGERPRINT" ]; then
+            echo "::error::A chave em GPG_PRIVATE_KEY ($KEY_FINGERPRINT) não é a chave registrada no Launchpad ($EXPECTED_FINGERPRINT)."
+            exit 1
+          fi
+          echo "fingerprint=$KEY_FINGERPRINT" >> "$GITHUB_OUTPUT"
+          echo "Chave GPG importada: $KEY_FINGERPRINT"
+
+      - name: Build and sign source package
+        id: build
+        env:
+          GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+          KEY_FINGERPRINT: ${{ steps.gpg.outputs.fingerprint }}
+        run: |
+          if [ -z "$GPG_PASSPHRASE" ]; then
+            echo "::error::Configure o secret GPG_PASSPHRASE neste repositório."
+            exit 1
+          fi
+          scripts/build-ppa.sh "$KEY_FINGERPRINT"
+          CHANGES_FILE=$(ls dist-ppa/py-roku-remote_*_source.changes | head -n 1)
+          gpg --batch --verify "$CHANGES_FILE"
+          echo "changes_file=$CHANGES_FILE" >> "$GITHUB_OUTPUT"
+
+      - name: Upload to Launchpad PPA
+        env:
+          LP_LAUNCHPAD_ID: ${{ secrets.LP_LAUNCHPAD_ID }}
+          CHANGES_FILE: ${{ steps.build.outputs.changes_file }}
+        run: |
+          if [ -z "$LP_LAUNCHPAD_ID" ]; then
+            echo "::error::Configure o secret LP_LAUNCHPAD_ID neste repositório."
+            exit 1
+          fi
+          dput "ppa:${LP_LAUNCHPAD_ID}/tools" "$CHANGES_FILE"
+
+      - name: Upload source package as workflow artifact
+        if: always() && steps.build.outputs.changes_file != ''
+        uses: actions/upload-artifact@v7
+        with:
+          name: ppa-source-${{ github.ref_name }}
+          path: dist-ppa/
+          if-no-files-found: error
 
   github-release:
     name: GitHub Release
@@ -77,7 +166,7 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           name: dist
-          path: dist
+          path: dist/
 
       - name: Create GitHub Release
         env:
