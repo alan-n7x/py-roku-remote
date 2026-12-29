@@ -5,7 +5,12 @@ Todas as mudanças relevantes deste projeto são documentadas neste arquivo.
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o
 versionamento segue [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
-## [Não lançado]
+## [0.1.4] - 2026-12-29
+
+### Adicionado
+
+- Empacotamento Debian/Ubuntu em `debian/`, script `scripts/build-ppa.sh` e documentação em `packaging/launchpad/README.md`.
+- Seção de instalação via PPA no README (`ppa:alan-n7x/tools`).
 
 ### Alterado
 
@@ -61,6 +66,7 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/pt-BR/).
 - Licença MIT.
 - Preparação de empacotamento Flatpak e workflow para validar o build no GitHub Actions.
 
+[0.1.4]: https://github.com/alan-n7x/py-roku-remote/releases/tag/v0.1.4
 [0.1.3]: https://github.com/alan-n7x/py-roku-remote/releases/tag/v0.1.3
 [0.1.2]: https://github.com/alan-n7x/py-roku-remote/releases/tag/v0.1.2
 [0.1.1]: https://github.com/alan-n7x/py-roku-remote/releases/tag/v0.1.1

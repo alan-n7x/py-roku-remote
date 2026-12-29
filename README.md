@@ -99,8 +99,8 @@ O workflow `CI` roda lint, testes (Python 3.10, 3.12 e 3.14) e um teste de insta
 O workflow `Release` é disparado por tags `vX.Y.Z`. Antes de criar a tag, atualize a versão em `pyproject.toml` e registre a mudança em [`CHANGELOG.md`](CHANGELOG.md):
 
 ```bash
-git tag -a v0.1.3 -m "py-roku-remote 0.1.3"
-git push origin v0.1.3
+git tag -a v0.1.4 -m "py-roku-remote 0.1.4"
+git push origin v0.1.4
 ```
 
 A tag precisa corresponder exatamente à versão do `pyproject.toml`; o workflow confere isso antes de gerar `sdist` e wheel, publicar no PyPI via **Trusted Publishing** (OIDC, sem token) e criar a GitHub Release com os artefatos anexados. A publicação no PyPI exige que o *pending publisher* do projeto `py-roku-remote` esteja configurado em <https://pypi.org/manage/account/publishing/> com: owner `alan-n7x`, repositório `py-roku-remote`, workflow `release.yml` e environment `pypi`.
