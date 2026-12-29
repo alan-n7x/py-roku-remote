@@ -1,6 +1,6 @@
 [project]
 name = "py-roku-remote"
-version = "0.1.4"
+version = "0.1.5"
 description = "Controle Roku multiplataforma em Python e PyQt6"
 readme = "README.md"
 license = "MIT"
