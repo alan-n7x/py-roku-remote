@@ -9,7 +9,7 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ### Adicionado
 
-- Empacotamento como pacote Python instalável via PyPI (`roku-remote`), com wheel e sdist.
+- Empacotamento como pacote Python instalável via PyPI (`py-roku-remote`, comando `roku-remote`), com wheel e sdist.
 - Workflow de CI (lint com ruff, testes em Python 3.10, 3.12 e 3.14 e smoke test do wheel).
 - Workflow de release por tag `vX.Y.Z` com publicação via PyPI Trusted Publishing e GitHub Release.
 - Testes dos recursos do pacote, da janela principal e do cliente ECP.

@@ -11,19 +11,19 @@ Controle Roku multiplataforma em Python, PyQt6 e `uv`.
 
 ## Instalação via PyPI
 
-Instale o comando `roku-remote` de forma isolada com `uv` ou `pipx`:
+Instale o aplicativo de forma isolada com `uv` ou `pipx`:
 
 ```bash
-uv tool install roku-remote
+uv tool install py-roku-remote
 roku-remote
 ```
 
 ```bash
-pipx install roku-remote
+pipx install py-roku-remote
 roku-remote
 ```
 
-O pacote se chama `roku-remote` no PyPI e fornece o comando de mesmo nome.
+O pacote se chama `py-roku-remote` no PyPI e fornece o comando `roku-remote`.
 
 ## Preparar e executar a partir do código-fonte
 
@@ -84,11 +84,11 @@ O workflow `CI` roda lint, testes (Python 3.10, 3.12 e 3.14) e um teste de insta
 O workflow `Release` é disparado por tags `vX.Y.Z`. Antes de criar a tag, atualize a versão em `pyproject.toml` e registre a mudança em [`CHANGELOG.md`](CHANGELOG.md):
 
 ```bash
-git tag -a v0.1.1 -m "roku-remote 0.1.1"
+git tag -a v0.1.1 -m "py-roku-remote 0.1.1"
 git push origin v0.1.1
 ```
 
-A tag precisa corresponder exatamente à versão do `pyproject.toml`; o workflow confere isso antes de gerar `sdist` e wheel, publicar no PyPI via **Trusted Publishing** (OIDC, sem token) e criar a GitHub Release com os artefatos anexados. A publicação no PyPI exige que o *pending publisher* do projeto `roku-remote` esteja configurado em <https://pypi.org/manage/account/publishing/> com: owner `alan-n7x`, repositório `py-roku-remote`, workflow `release.yml` e environment `pypi`.
+A tag precisa corresponder exatamente à versão do `pyproject.toml`; o workflow confere isso antes de gerar `sdist` e wheel, publicar no PyPI via **Trusted Publishing** (OIDC, sem token) e criar a GitHub Release com os artefatos anexados. A publicação no PyPI exige que o *pending publisher* do projeto `py-roku-remote` esteja configurado em <https://pypi.org/manage/account/publishing/> com: owner `alan-n7x`, repositório `py-roku-remote`, workflow `release.yml` e environment `pypi`.
 
 ## Distribuição Flatpak
 
