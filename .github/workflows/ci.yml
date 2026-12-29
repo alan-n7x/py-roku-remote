@@ -44,10 +44,10 @@ jobs:
         run: |
           uv run --no-sync python - <<'PY'
           import re
-          import tomllib
           from pathlib import Path
 
-          version = tomllib.loads(Path("pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
+          pyproject = Path("pyproject.toml").read_text(encoding="utf-8")
+          version = re.search(r'^version = "([^"]+)"', pyproject, re.M).group(1)
           first_line = Path("debian/changelog").read_text(encoding="utf-8").splitlines()[0]
           match = re.match(r"py-roku-remote \(([^)]+)\)", first_line)
           deb_version = match.group(1) if match else ""
