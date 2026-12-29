@@ -19,6 +19,7 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 - `untitled.ui` e o ícone foram movidos para `src/roku_remote/resources/` e passam a ser carregados com `importlib.resources`, permitindo executar o app fora do checkout do repositório.
 - Manifest Flatpak, workflow do Flatpak, `scripts/install.sh` e README atualizados para os novos caminhos dos recursos.
+- ID Flatpak alterado para `io.github.alan_n7x.py-roku-remote`, válido para o Flatpak (hífen só é permitido no último segmento) e alinhado ao repositório `alan-n7x/py-roku-remote`.
 - Código ajustado às regras do ruff (imports, exceções e expressões regulares).
 
 ## [0.1.0] - 2026-12-11

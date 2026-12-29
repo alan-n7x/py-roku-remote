@@ -12,7 +12,7 @@ This directory contains the desktop entry, launcher, and AppStream metadata used
 ## Before submitting to Flathub
 
 1. Review the MIT license in the root `LICENSE` file and confirm the name/year in its copyright line are right.
-2. Review the Flathub application ID `io.github.alan-n7x.RokuRemote` for availability and naming acceptance.
+2. The Flathub application ID is `io.github.alan_n7x.py-roku-remote`: the GitHub user `alan-n7x` becomes `alan_n7x` because Flatpak only allows `-` in the last segment, and the last segment matches the repository name `py-roku-remote` so Flathub derives `https://github.com/alan-n7x/py-roku-remote`.
 3. Publish a versioned source release and change the manifest source from local files to a pinned public Git tag/commit. A Flathub submission must build from source fetched by the manifest; it cannot depend on this repository checkout being present in the Flathub submission repository.
 4. Review the English store description and app UI localization against Flathub's language requirements. The app currently presents its UI in Brazilian Portuguese.
 5. Build and inspect the artifact, then submit only the manifest and required packaging metadata in a pull request to Flathub's `new-pr` branch.
@@ -30,4 +30,4 @@ git checkout --track origin/new-pr
 git checkout -b add-roku-remote new-pr
 ```
 
-After the source pin, metadata, and permission explanation are ready, copy the submission files into that branch, commit, push, and open a pull request with base branch `new-pr` and title `Add io.github.alan-n7x.RokuRemote`. Reviewers handle the initial listing. After approval, Flathub creates the app repository and invites the maintainer; accept the invitation within one week. Routine app updates then go through pull requests in that new repository.
+After the source pin, metadata, and permission explanation are ready, copy the submission files into that branch, commit, push, and open a pull request with base branch `new-pr` and title `Add io.github.alan_n7x.py-roku-remote`. Reviewers handle the initial listing. After approval, Flathub creates the app repository and invites the maintainer; accept the invitation within one week. Routine app updates then go through pull requests in that new repository.

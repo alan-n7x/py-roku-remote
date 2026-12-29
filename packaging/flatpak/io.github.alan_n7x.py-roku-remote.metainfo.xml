@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
-  <id>io.github.alan-n7x.RokuRemote</id>
+  <id>io.github.alan_n7x.py-roku-remote</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>MIT</project_license>
   <name>Roku Remote</name>
@@ -13,7 +13,7 @@
   <description xml:lang="pt_BR">
     <p>Descubra e controle aparelhos Roku na rede local. Conecte pelo endereço IP ou procure aparelhos automaticamente; depois use navegação, reprodução, volume e energia da TV.</p>
   </description>
-  <launchable type="desktop-id">io.github.alan-n7x.RokuRemote.desktop</launchable>
+  <launchable type="desktop-id">io.github.alan_n7x.py-roku-remote.desktop</launchable>
   <url type="homepage">https://github.com/alan-n7x/py-roku-remote</url>
   <url type="bugtracker">https://github.com/alan-n7x/py-roku-remote/issues</url>
   <developer>

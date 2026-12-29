@@ -1,4 +1,4 @@
-app-id: io.github.alan-n7x.RokuRemote
+app-id: io.github.alan_n7x.py-roku-remote
 runtime: org.kde.Platform
 runtime-version: '6.11'
 sdk: org.kde.Sdk
@@ -23,9 +23,9 @@ modules:
       - install -Dm644 roku_remote/resources/mainwindow.ui -t /app/share/roku-remote/src/roku_remote/resources
       - install -Dm644 roku_remote/resources/roku-remote.png -t /app/share/roku-remote/src/roku_remote/resources
       - install -Dm755 roku-remote-launcher /app/bin/roku-remote
-      - install -Dm644 roku-remote-flatpak.desktop /app/share/applications/io.github.alan-n7x.RokuRemote.desktop
-      - install -Dm644 io.github.alan-n7x.RokuRemote.metainfo.xml /app/share/metainfo/io.github.alan-n7x.RokuRemote.metainfo.xml
-      - install -Dm644 roku_remote/resources/roku-remote.png /app/share/icons/hicolor/512x512/apps/io.github.alan-n7x.RokuRemote.png
+      - install -Dm644 roku-remote-flatpak.desktop /app/share/applications/io.github.alan_n7x.py-roku-remote.desktop
+      - install -Dm644 io.github.alan_n7x.py-roku-remote.metainfo.xml /app/share/metainfo/io.github.alan_n7x.py-roku-remote.metainfo.xml
+      - install -Dm644 roku_remote/resources/roku-remote.png /app/share/icons/hicolor/512x512/apps/io.github.alan_n7x.py-roku-remote.png
     sources:
       - type: dir
         path: src/roku_remote
@@ -37,4 +37,4 @@ modules:
         path: packaging/flatpak/roku-remote.desktop
         dest-filename: roku-remote-flatpak.desktop
       - type: file
-        path: packaging/flatpak/io.github.alan-n7x.RokuRemote.metainfo.xml
+        path: packaging/flatpak/io.github.alan_n7x.py-roku-remote.metainfo.xml
