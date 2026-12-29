@@ -23,7 +23,7 @@ mkdir -p "$WORK/orig/py-roku-remote-$UPSTREAM_VERSION" "$WORK/build/py-roku-remo
 for target in "$WORK/orig/py-roku-remote-$UPSTREAM_VERSION" "$WORK/build/py-roku-remote-$UPSTREAM_VERSION"; do
     tar -C "$PROJECT_DIR" \
         --exclude=.git --exclude=.venv --exclude=dist --exclude=dist-ppa \
-        --exclude=__pycache__ --exclude='*.pyc' --exclude=.directory --exclude=roku-remote.desktop \
+        --exclude=__pycache__ --exclude='*.pyc' --exclude=./.directory --exclude=./roku-remote.desktop \
         -cf - . | tar -C "$target" -xf -
 done
 rm -rf "$WORK/orig/py-roku-remote-$UPSTREAM_VERSION/debian"
