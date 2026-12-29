@@ -5,6 +5,18 @@ Todas as mudanças relevantes deste projeto são documentadas neste arquivo.
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o
 versionamento segue [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
+## [0.1.2] - 2026-12-29
+
+### Adicionado
+
+- Screenshot do aplicativo em `assets/screenshots/main-window.png`, usada no AppStream.
+- Metadados AppStream para Flathub: `<releases>`, `<screenshots>`, `<developer>`, `<branding>` e URL do código-fonte.
+- Palavras-chave no desktop entry.
+
+### Alterado
+
+- Versão atualizada para 0.1.2 e pacote preparado para submissão ao Flathub.
+
 ## [0.1.1] - 2026-12-28
 
 ### Adicionado
@@ -33,5 +45,6 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/pt-BR/).
 - Licença MIT.
 - Preparação de empacotamento Flatpak e workflow para validar o build no GitHub Actions.
 
+[0.1.2]: https://github.com/alan-n7x/py-roku-remote/releases/tag/v0.1.2
 [0.1.1]: https://github.com/alan-n7x/py-roku-remote/releases/tag/v0.1.1
 [0.1.0]: https://github.com/alan-n7x/py-roku-remote/releases/tag/v0.1.0

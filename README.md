@@ -84,15 +84,15 @@ O workflow `CI` roda lint, testes (Python 3.10, 3.12 e 3.14) e um teste de insta
 O workflow `Release` é disparado por tags `vX.Y.Z`. Antes de criar a tag, atualize a versão em `pyproject.toml` e registre a mudança em [`CHANGELOG.md`](CHANGELOG.md):
 
 ```bash
-git tag -a v0.1.1 -m "py-roku-remote 0.1.1"
-git push origin v0.1.1
+git tag -a v0.1.2 -m "py-roku-remote 0.1.2"
+git push origin v0.1.2
 ```
 
 A tag precisa corresponder exatamente à versão do `pyproject.toml`; o workflow confere isso antes de gerar `sdist` e wheel, publicar no PyPI via **Trusted Publishing** (OIDC, sem token) e criar a GitHub Release com os artefatos anexados. A publicação no PyPI exige que o *pending publisher* do projeto `py-roku-remote` esteja configurado em <https://pypi.org/manage/account/publishing/> com: owner `alan-n7x`, repositório `py-roku-remote`, workflow `release.yml` e environment `pypi`.
 
 ## Distribuição Flatpak
 
-O workflow `Flatpak build` gera um bundle de revisão como artefato do GitHub Actions. A preparação usa o runtime KDE e a PyQt BaseApp do Flathub. Esse build prepara e confere o empacotamento; a publicação na loja acontece depois de submeter e ter aprovado um pull request no Flathub. Veja os bloqueios e as etapas em [`packaging/flatpak/README.md`](packaging/flatpak/README.md).
+O workflow `Flatpak build` valida o empacotamento no GitHub Actions usando o runtime KDE e a PyQt BaseApp do Flathub. O manifest para submissão ao Flathub fica em [`packaging/flatpak/io.github.alan_n7x.py-roku-remote.yml`](packaging/flatpak/io.github.alan_n7x.py-roku-remote.yml) e aponta para a tag pública da versão atual; o manifest da raiz usa os arquivos locais apenas para validar mudanças antes da tag. A publicação na loja acontece depois de submetermos e aprovarmos um pull request no Flathub. Veja as etapas em [`packaging/flatpak/README.md`](packaging/flatpak/README.md).
 
 ## Licença
 

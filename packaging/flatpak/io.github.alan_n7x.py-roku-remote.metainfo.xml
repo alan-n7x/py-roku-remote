@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright 2026 Alan Santos -->
 <component type="desktop-application">
   <id>io.github.alan_n7x.py-roku-remote</id>
   <metadata_license>CC0-1.0</metadata_license>
@@ -7,17 +8,73 @@
   <name xml:lang="pt_BR">Controle Roku</name>
   <summary>Control Roku devices over your local network</summary>
   <summary xml:lang="pt_BR">Controle aparelhos Roku pela rede local</summary>
+  <developer id="io.github.alan_n7x">
+    <name>Alan Santos</name>
+  </developer>
   <description>
     <p>Discover and control Roku devices on your local network. Connect by IP address or find devices automatically, then use navigation, playback, volume, and TV power controls.</p>
-  </description>
-  <description xml:lang="pt_BR">
-    <p>Descubra e controle aparelhos Roku na rede local. Conecte pelo endereço IP ou procure aparelhos automaticamente; depois use navegação, reprodução, volume e energia da TV.</p>
+    <ul>
+      <li>Find Roku devices automatically using SSDP discovery</li>
+      <li>Connect directly by IP address</li>
+      <li>Remember your TVs and reconnect later</li>
+      <li>Send navigation, playback, volume and power commands</li>
+    </ul>
+    <p xml:lang="pt_BR">Descubra e controle aparelhos Roku na rede local. Conecte pelo endereço IP ou procure aparelhos automaticamente; depois use navegação, reprodução, volume e energia da TV.</p>
+    <ul>
+      <li xml:lang="pt_BR">Encontre aparelhos Roku automaticamente com descoberta SSDP</li>
+      <li xml:lang="pt_BR">Conecte diretamente pelo endereço IP</li>
+      <li xml:lang="pt_BR">Lembre suas TVs e reconecte depois</li>
+      <li xml:lang="pt_BR">Envie comandos de navegação, reprodução, volume e energia</li>
+    </ul>
   </description>
   <launchable type="desktop-id">io.github.alan_n7x.py-roku-remote.desktop</launchable>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/alan-n7x/py-roku-remote/v0.1.2/assets/screenshots/main-window.png</image>
+      <caption>Control your Roku TV from your computer</caption>
+      <caption xml:lang="pt_BR">Controle sua TV Roku pelo computador</caption>
+    </screenshot>
+  </screenshots>
+  <releases>
+    <release version="0.1.2" date="2026-12-29">
+      <url type="details">https://github.com/alan-n7x/py-roku-remote/releases/tag/v0.1.2</url>
+      <description>
+        <p>Prepared for distribution on Flathub.</p>
+        <ul>
+          <li>Added AppStream release notes, screenshots and developer information</li>
+          <li>Updated the application icon for Linux desktops</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.1.1" date="2026-12-28">
+      <url type="details">https://github.com/alan-n7x/py-roku-remote/releases/tag/v0.1.1</url>
+      <description>
+        <p>First release published on PyPI as py-roku-remote.</p>
+        <ul>
+          <li>Bundled the interface and icon inside the Python package</li>
+          <li>Added automated tests, CI and PyPI publishing</li>
+          <li>Improved Flatpak packaging</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.1.0" date="2026-12-11">
+      <url type="details">https://github.com/alan-n7x/py-roku-remote/releases/tag/v0.1.0</url>
+      <description>
+        <p>Initial release.</p>
+        <ul>
+          <li>Control Roku devices over the local network using ECP</li>
+          <li>Discover devices via SSDP or connect by IP address</li>
+          <li>Remember Roku TVs on this computer</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
   <url type="homepage">https://github.com/alan-n7x/py-roku-remote</url>
   <url type="bugtracker">https://github.com/alan-n7x/py-roku-remote/issues</url>
-  <developer>
-    <name>py-roku-remote contributors</name>
-  </developer>
+  <url type="vcs-browser">https://github.com/alan-n7x/py-roku-remote</url>
+  <branding>
+    <color type="primary" scheme_preference="light">#d6b3ff</color>
+    <color type="primary" scheme_preference="dark">#2b0f4d</color>
+  </branding>
   <content_rating type="oars-1.1"/>
 </component>
