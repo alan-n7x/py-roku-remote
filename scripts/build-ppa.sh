@@ -30,7 +30,7 @@ rm -rf "$WORK/orig/py-roku-remote-$UPSTREAM_VERSION/debian"
 tar -C "$WORK/orig" -czf "$WORK/build/py-roku-remote_${UPSTREAM_VERSION}.orig.tar.gz" "py-roku-remote-$UPSTREAM_VERSION"
 
 cd "$WORK/build/py-roku-remote-$UPSTREAM_VERSION"
-SIGN_ARGS=(-S -sa)
+SIGN_ARGS=(-S -sa --sign-backend=gpg)
 if [[ -n "$KEY_ID" ]]; then
     SIGN_ARGS+=(-k"$KEY_ID")
 fi

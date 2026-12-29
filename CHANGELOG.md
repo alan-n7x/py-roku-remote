@@ -5,6 +5,12 @@ Todas as mudanças relevantes deste projeto são documentadas neste arquivo.
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o
 versionamento segue [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
+## [0.1.6] - 2026-12-29
+
+### Corrigido
+
+- Assinatura do pacote fonte no workflow de release força o backend GPG do `dpkg-buildpackage` (`--sign-backend=gpg`), evitando a falha com o backend Sequoia (`sq`) nos runners do GitHub Actions.
+
 ## [0.1.5] - 2026-12-29
 
 ### Adicionado
@@ -74,6 +80,7 @@ versionamento segue [Semantic Versioning](https://semver.org/lang/pt-BR/).
 - Licença MIT.
 - Preparação de empacotamento Flatpak e workflow para validar o build no GitHub Actions.
 
+[0.1.6]: https://github.com/alan-n7x/py-roku-remote/releases/tag/v0.1.6
 [0.1.5]: https://github.com/alan-n7x/py-roku-remote/releases/tag/v0.1.5
 [0.1.4]: https://github.com/alan-n7x/py-roku-remote/releases/tag/v0.1.4
 [0.1.3]: https://github.com/alan-n7x/py-roku-remote/releases/tag/v0.1.3

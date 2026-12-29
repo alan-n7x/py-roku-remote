@@ -1,3 +1,10 @@
+py-roku-remote (0.1.6-1) resolute; urgency=medium
+
+  * New upstream release 0.1.6.
+  * Force the GPG signing backend when building the source package in CI.
+
+ -- Alan Santos <alan.profissional.dev@gmail.com>  Tue, 29 Dec 2026 15:15:00 -0300
+
 py-roku-remote (0.1.5-1) resolute; urgency=medium
 
   * New upstream release 0.1.5.

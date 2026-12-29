@@ -37,11 +37,11 @@ On Ubuntu (or a container) install the build tools:
 sudo apt install devscripts debhelper dpkg-dev build-essential dput
 ```
 
-The Launchpad account `alan-n7x` has its OpenPGP key `BDF605107B4F372A5EA90549F6AC4CE09D8D8BCE` registered. Make sure `debian/changelog` has the new upstream version with a Debian revision (e.g. `0.1.5-1`) and the series `resolute`. Then build a signed source package and upload it:
+The Launchpad account `alan-n7x` has its OpenPGP key `BDF605107B4F372A5EA90549F6AC4CE09D8D8BCE` registered. Make sure `debian/changelog` has the new upstream version with a Debian revision (e.g. `0.1.6-1`) and the series `resolute`. Then build a signed source package and upload it:
 
 ```bash
 scripts/build-ppa.sh BDF605107B4F372A5EA90549F6AC4CE09D8D8BCE
-dput ppa:alan-n7x/tools dist-ppa/py-roku-remote_0.1.5-1_source.changes
+dput ppa:alan-n7x/tools dist-ppa/py-roku-remote_0.1.6-1_source.changes
 ```
 
 Launchpad builds the `.deb` for the enabled series (a few minutes) and publishes it in the PPA. Do not upload binary `.deb` files; Launchpad builds them from the source package. Use `dput -f` only if you need to force a re-upload of the same version.
@@ -58,6 +58,6 @@ roku-remote
 ## Notes
 
 - The package installs a launcher at `/usr/bin/roku-remote` that uses the system Python 3 and `python3-pyqt6`; it does not create a virtualenv.
-- The Debian revision lives in `debian/changelog` (`0.1.5-1`) and is separate from the PyPI version (`0.1.5`). When upstream releases a new version, update both. Launchpad ties `.orig.tar.gz` files to the upstream version, so a packaging fix that changes the upstream tarball needs a new upstream version (e.g. `0.1.5-1`), not only a new Debian revision.
+- The Debian revision lives in `debian/changelog` (`0.1.6-1`) and is separate from the PyPI version (`0.1.6`). When upstream releases a new version, update both. Launchpad ties `.orig.tar.gz` files to the upstream version, so a packaging fix that changes the upstream tarball needs a new upstream version (e.g. `0.1.6-1`), not only a new Debian revision.
 - `scripts/gpg-ci-wrapper.sh` provides non-interactive GPG signing in GitHub Actions using the `GPG_PASSPHRASE` secret; local manual builds keep using the normal pinentry prompt.
 - `lintian` reports only non-blocking warnings for a first upload (no manual page, no upstream-changelog name, initial upload closes no bug).
