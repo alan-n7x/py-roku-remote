@@ -5,6 +5,12 @@ Todas as mudanças relevantes deste projeto são documentadas neste arquivo.
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o
 versionamento segue [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
+## [Não lançado]
+
+### Adicionado
+
+- Script `scripts/bump-version.sh` para automatizar a troca de versão em `pyproject.toml`, `uv.lock`, `debian/changelog`, `CHANGELOG.md` e no metainfo, com opções de commit, tag e push e geração automática das notas a partir dos commits.
+
 ## [0.1.6] - 2026-12-29
 
 ### Corrigido

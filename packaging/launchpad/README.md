@@ -16,6 +16,8 @@ Dependencies: `python3 (>= 3.10)`, `python3-pyqt6` and `pyqt6-dev-tools` (Ubuntu
 
 ## Automated upload on tag (GitHub Actions)
 
+To prepare the next release, run `scripts/bump-version.sh <version>`; it updates `pyproject.toml`, `uv.lock`, `debian/changelog`, `CHANGELOG.md` and the Flatpak metainfo together. With `--commit --tag --push` it also creates the release commit, tag, and triggers the workflow.
+
 The `Release` workflow (`.github/workflows/release.yml`) has a `publish-ppa` job that runs on every `vX.Y.Z` tag after the PyPI publish succeeds. It imports the Launchpad signing key, builds and signs the source package with `scripts/build-ppa.sh`, verifies the signature, uploads it with `dput ppa:<LP_LAUNCHPAD_ID>/tools`, and stores the source package as a workflow artifact.
 
 The following repository secrets must exist in `alan-n7x/py-roku-remote` (Settings → Secrets and variables → Actions):

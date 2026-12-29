@@ -96,12 +96,19 @@ uv build
 
 O workflow `CI` roda lint, testes (Python 3.10, 3.12 e 3.14) e um teste de instalação do wheel em ambiente limpo a cada push na `main` e pull request.
 
-O workflow `Release` é disparado por tags `vX.Y.Z`. Antes de criar a tag, atualize a versão em `pyproject.toml`, `debian/changelog` (ex.: `0.1.6-1`), `CHANGELOG.md` e no `<releases>` do metainfo:
+O workflow `Release` é disparado por tags `vX.Y.Z`. Para preparar uma versão, use o script de bump — ele atualiza `pyproject.toml`, `uv.lock`, `debian/changelog`, `CHANGELOG.md` (com as notas geradas dos commits desde a tag anterior) e o `<releases>` do metainfo, além de rodar `ruff` e `pytest`:
 
 ```bash
-git tag -a v0.1.6 -m "py-roku-remote 0.1.6"
-git push origin v0.1.6
+scripts/bump-version.sh 0.1.7
 ```
+
+Revise o `git diff` (ajuste as notas em `CHANGELOG.md` e no metainfo se quiser) e finalize. Para fazer tudo de uma vez — commit, tag e push da branch e da tag — use:
+
+```bash
+scripts/bump-version.sh 0.1.7 --commit --tag --push
+```
+
+As opções são `--commit`, `--tag`, `--push` e `--no-test`; o script exige a árvore git limpa, recusa versão menor/igual e não deixa a tag ser criada fora da `main`.
 
 A tag precisa corresponder exatamente à versão do `pyproject.toml` e à versão upstream do `debian/changelog`; CI e workflow de release conferem isso antes de gerar `sdist` e wheel, publicar no PyPI via **Trusted Publishing** (OIDC, sem token), criar a GitHub Release com os artefatos anexados e enviar o pacote fonte assinado para a PPA `ppa:alan-n7x/tools` no Launchpad. A publicação no PyPI exige o *pending publisher* do projeto `py-roku-remote` configurado em <https://pypi.org/manage/account/publishing/> (owner `alan-n7x`, repositório `py-roku-remote`, workflow `release.yml`, environment `pypi`); a PPA usa os secrets `GPG_PRIVATE_KEY`, `GPG_PASSPHRASE` e `LP_LAUNCHPAD_ID` configurados neste repositório (veja [`packaging/launchpad/README.md`](packaging/launchpad/README.md)).
 
