@@ -1,7 +1,7 @@
 Source: py-roku-remote
 Section: utils
 Priority: optional
-Maintainer: Alan Santos <alan.profissional@outlook.com>
+Maintainer: Alan Santos <alan.profissional.dev@gmail.com>
 Build-Depends: debhelper-compat (= 13)
 Standards-Version: 4.6.2
 Homepage: https://github.com/alan-n7x/py-roku-remote
