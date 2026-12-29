@@ -19,6 +19,7 @@
       <li>Remember your TVs and reconnect later</li>
       <li>Send navigation, playback, volume and power commands</li>
     </ul>
+    <p>This is an unofficial application and is not affiliated with, endorsed by, or sponsored by Roku, Inc. Roku is a trademark of Roku, Inc.</p>
     <p xml:lang="pt_BR">Descubra e controle aparelhos Roku na rede local. Conecte pelo endereço IP ou procure aparelhos automaticamente; depois use navegação, reprodução, volume e energia da TV.</p>
     <ul>
       <li xml:lang="pt_BR">Encontre aparelhos Roku automaticamente com descoberta SSDP</li>
@@ -26,6 +27,7 @@
       <li xml:lang="pt_BR">Lembre suas TVs e reconecte depois</li>
       <li xml:lang="pt_BR">Envie comandos de navegação, reprodução, volume e energia</li>
     </ul>
+    <p xml:lang="pt_BR">Este é um aplicativo não oficial e não é afiliado, endossado ou patrocinado pela Roku, Inc. Roku é uma marca registrada da Roku, Inc.</p>
   </description>
   <launchable type="desktop-id">io.github.alan_n7x.py-roku-remote.desktop</launchable>
   <screenshots>
@@ -36,6 +38,15 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="0.1.3" date="2026-12-29">
+      <url type="details">https://github.com/alan-n7x/py-roku-remote/releases/tag/v0.1.3</url>
+      <description>
+        <p>Submission metadata update.</p>
+        <ul>
+          <li>Clarified that this is an unofficial app, not affiliated with Roku, Inc.</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.1.2" date="2026-12-29">
       <url type="details">https://github.com/alan-n7x/py-roku-remote/releases/tag/v0.1.2</url>
       <description>
