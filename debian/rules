@@ -1,0 +1,23 @@
+#!/usr/bin/make -f
+
+PKGDIR := debian/py-roku-remote
+PYDIR := $(PKGDIR)/usr/lib/python3/dist-packages/roku_remote
+
+%:
+	dh $@
+
+override_dh_auto_clean:
+	rm -rf $(PKGDIR)
+
+override_dh_auto_build:
+
+override_dh_auto_test:
+
+override_dh_auto_install:
+	install -d $(PYDIR)/resources
+	install -m644 src/roku_remote/*.py $(PYDIR)/
+	install -m644 src/roku_remote/resources/mainwindow.ui $(PYDIR)/resources/
+	install -m644 src/roku_remote/resources/roku-remote.png $(PYDIR)/resources/
+	install -Dm755 debian/roku-remote $(PKGDIR)/usr/bin/roku-remote
+	install -Dm644 packaging/flatpak/roku-remote.desktop $(PKGDIR)/usr/share/applications/roku-remote.desktop
+	install -Dm644 src/roku_remote/resources/roku-remote.png $(PKGDIR)/usr/share/icons/hicolor/512x512/apps/io.github.alan_n7x.py-roku-remote.png

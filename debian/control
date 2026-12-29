@@ -1,0 +1,19 @@
+Source: py-roku-remote
+Section: utils
+Priority: optional
+Maintainer: Alan Santos <alan.profissional@outlook.com>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+Homepage: https://github.com/alan-n7x/py-roku-remote
+Rules-Requires-Root: no
+
+Package: py-roku-remote
+Architecture: all
+Depends: python3 (>= 3.10), python3-pyqt6, pyqt6-dev-tools, ${misc:Depends}
+Description: unofficial remote control for Roku devices on the local network
+ Roku Remote is a PyQt6 desktop application to discover and control
+ Roku devices over the local network using SSDP discovery and the
+ Roku ECP API.
+ .
+ It supports navigation, playback, volume and TV power controls, and can
+ remember devices on the local computer.
