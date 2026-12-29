@@ -5,6 +5,12 @@ Todas as mudanças relevantes deste projeto são documentadas neste arquivo.
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o
 versionamento segue [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
+## [Não lançado]
+
+### Alterado
+
+- Removidos o manifest e as instruções de submissão ao Flathub; o Flatpak continua disponível apenas como bundle local.
+
 ## [0.1.3] - 2026-12-29
 
 ### Adicionado

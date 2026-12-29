@@ -50,7 +50,7 @@
     <release version="0.1.2" date="2026-12-29">
       <url type="details">https://github.com/alan-n7x/py-roku-remote/releases/tag/v0.1.2</url>
       <description>
-        <p>Prepared for distribution on Flathub.</p>
+        <p>Packaging and metadata improvements.</p>
         <ul>
           <li>Added AppStream release notes, screenshots and developer information</li>
           <li>Updated the application icon for Linux desktops</li>

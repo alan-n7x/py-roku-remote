@@ -92,9 +92,9 @@ git push origin v0.1.3
 
 A tag precisa corresponder exatamente à versão do `pyproject.toml`; o workflow confere isso antes de gerar `sdist` e wheel, publicar no PyPI via **Trusted Publishing** (OIDC, sem token) e criar a GitHub Release com os artefatos anexados. A publicação no PyPI exige que o *pending publisher* do projeto `py-roku-remote` esteja configurado em <https://pypi.org/manage/account/publishing/> com: owner `alan-n7x`, repositório `py-roku-remote`, workflow `release.yml` e environment `pypi`.
 
-## Distribuição Flatpak
+## Flatpak (bundle local)
 
-O workflow `Flatpak build` valida o empacotamento no GitHub Actions usando o runtime KDE e a PyQt BaseApp do Flathub. O manifest para submissão ao Flathub fica em [`packaging/flatpak/io.github.alan_n7x.py-roku-remote.yml`](packaging/flatpak/io.github.alan_n7x.py-roku-remote.yml) e aponta para a tag pública da versão atual; o manifest da raiz usa os arquivos locais apenas para validar mudanças antes da tag. A publicação na loja acontece depois de submetermos e aprovarmos um pull request no Flathub. Veja as etapas em [`packaging/flatpak/README.md`](packaging/flatpak/README.md).
+O workflow `Flatpak build` gera um bundle `roku-remote.flatpak` como artefato do GitHub Actions, usando o runtime KDE e a PyQt BaseApp. O aplicativo **não é publicado no Flathub**; o bundle pode ser instalado manualmente com `flatpak install --user ./roku-remote.flatpak`. Veja os comandos e detalhes em [`packaging/flatpak/README.md`](packaging/flatpak/README.md).
 
 ## Licença
 
