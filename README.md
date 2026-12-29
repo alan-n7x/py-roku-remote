@@ -27,6 +27,19 @@ roku-remote
 
 O pacote se chama `py-roku-remote` no PyPI e fornece o comando `roku-remote`.
 
+## Instalação no Ubuntu (PPA)
+
+Para Ubuntu 26.04 (resolute), o pacote está na PPA `ppa:alan-n7x/tools`:
+
+```bash
+sudo add-apt-repository ppa:alan-n7x/tools
+sudo apt update
+sudo apt install py-roku-remote
+roku-remote
+```
+
+O pacote usa o Python e o PyQt6 do sistema (`python3-pyqt6` e `pyqt6-dev-tools`) e instala o comando, o atalho e o ícone no menu. Detalhes de build e publicação ficam em [`packaging/launchpad/README.md`](packaging/launchpad/README.md).
+
 ## Preparar e executar a partir do código-fonte
 
 ```bash
